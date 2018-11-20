@@ -1,12 +1,4 @@
-# Alignment
-## Introduction
-
-This is my attempt to start documenting the command line code I am using to process publicly available mouse ATAC-seq data.
-
-I will hopefully be breaking this into scripts to then load on to GitHub for reproducibility.
-
-Almost all of these commands were performed on the MARCC server cluster through JHU.
-
+# Alignment  
 ## Dependencies
 ### Command line 
 [samtools v1.3.1](https://github.com/samtools/samtools/releases/tag/1.3.1), [samtools v0.1.19](https://github.com/samtools/samtools/releases/tag/0.1.19), [bowtie2 v2.2.5](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
