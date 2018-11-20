@@ -1,14 +1,22 @@
 # Peak Calling
 
 ## Dependencies
+### Command line 
+[samtools v1.3.1](https://github.com/samtools/samtools/releases/tag/1.3.1), [MACS2 v.2.1.1.20160309](https://github.com/taoliu/MACS)
 
+### Python 
+None
 
+### R  
+None
+
+## Introduction
 After alignment of the ATAC-seq data (see [here](https://github.com/pwh124/open_chromatin/wiki/Alignment)), peaks of open chromatin were called. In order to do this, .bam alignment files from each cell population replicate were merged into "joint" .bam files so that each cell population was represented by one alignment file. Peaks were then called on the joint files.
 
 The following scripts were run on a server where they could be parallelized. Due to their relatively short length, scripts used were written below instead of stored in a shell script.
 
 ### Merging replicates
-Depending on the number of files meant to be merged, the input
+Depending upon the number of files meant to be merged, the number of input files was changed for this script for each population. The .bam file replicates are entered when running the shell script (_FILE1_, _FILE2_, etc.). The last variable taken from the command line is the prefix that will be placed on the resulting files (_NAME_).
 
 ```bash
 FILE1=$1
@@ -25,7 +33,7 @@ $samtools/samtools index sorted_${NAME}.bam
 ```
 
 ### Calling peaks
-
+After merging all the replicates together for each cell population, the peaks of open chromatin were called using the [MACS2](https://github.com/taoliu/MACS). The parameters used for MACS are similar to what has been used in recent ATAC-seq papers, for example [Cusanovich, 2018](https://www.ncbi.nlm.nih.gov/pubmed/29539636). 
 
 
 ```shell
