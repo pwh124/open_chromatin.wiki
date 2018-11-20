@@ -1,6 +1,15 @@
 # Peak Calling
 
+## Dependencies
+
+
+After alignment of the ATAC-seq data (see [here](https://github.com/pwh124/open_chromatin/wiki/Alignment)), peaks of open chromatin were called. In order to do this, .bam alignment files from each cell population replicate were merged into "joint" .bam files so that each cell population was represented by one alignment file. Peaks were then called on the joint files.
+
+The following scripts were run on a server where they could be parallelized. Due to their relatively short length, scripts used were written below instead of stored in a shell script.
+
 ### Merging replicates
+Depending on the number of files meant to be merged, the input
+
 ```bash
 FILE1=$1
 FILE2=$2
@@ -16,6 +25,9 @@ $samtools/samtools index sorted_${NAME}.bam
 ```
 
 ### Calling peaks
+
+
+
 ```shell
 TMPDIR=$SCRATCH/tmp
 
