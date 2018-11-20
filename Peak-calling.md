@@ -28,7 +28,13 @@ cd merged/
 
 for i in `ls -v sorted*bam`
 do
-macs2 callpeak --nomodel --shift -100 --extsize 200 --keep-dup all --gsize mm  -t $i -n shift_ext_${i%.bam} --outdir ../../called_peaks/merged_peaks_shift-ext_7-3-18
+macs2 callpeak --nomodel \
+--shift -100 \
+--extsize 200 \
+--keep-dup all \
+--gsize mm \
+-t $i -n shift_ext_${i%.bam} \
+--outdir ../../called_peaks/merged_peaks_shift-ext_7-3-18
 done
 
 exit 0
