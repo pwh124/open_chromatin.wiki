@@ -39,7 +39,12 @@ Since our cluster had gone through a few conversions, gaining and losing specifi
 
 The directories for the alignment will need to be set up for each different project from which sequencing will be aligned. This will require that this script is copied and modified for the specific sequencing. See the description of the file directory set up above. $MAIN\_DIR should remain invariant. $PROJECT\_NAME (which is the name of the project directory) should change with each publicly available dataset analyzed.
 
-The script takes two commandline variables: the filename prefix for the paired end sequencing and the prefix name you want to append to each created file.
+The script takes two commandline variables: the filename prefix for the paired end sequencing and the prefix name you want to append to each created file. This script will:
+- Align the sequencing data to mm10
+- Filter out reads aligning to mitochondria, random, and unknown chromosomes
+- Remove duplicate reads
+- Remove improperly paired reads
+- Remove reads with a MAPQ < 30
 
 The script would be run as below when running on our cluster:
 
