@@ -33,7 +33,7 @@ MAIN_DIR
 ## Code
 ### Aligning and filtering 
 
-The code used for aligning and filtering the ATAC-seq data is contained in *mm10_alignment.sh*, which is also present in this repository.
+The code used for aligning and filtering the ATAC-seq data is contained in *mm10_alignment.sh*, which is also present in this repository [here](https://github.com/pwh124/open_chromatin/blob/master/mm10_alignment.sh).
 
 Since our cluster had gone through a few conversions, gaining and losing specific packages at any given time, this script has been set up to run off of private modules for bowtie2 and the two different versions of samtools used. The paths for these private modules were placed in my .bash_profile which is then sourced in the script for ease of use.
 
