@@ -51,6 +51,7 @@ macs2 callpeak --nomodel \
 -t $i \
 -n shift_ext_${i%.bam} \
 --outdir ../../called_peaks/merged_peaks_shift-ext_7-3-18
+wc -l ../../called_peaks/peaks_shift-ext/shift_ext_${i%.bam}_peaks.xls
 done
 
 exit 0
