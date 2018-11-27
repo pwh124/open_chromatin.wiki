@@ -24,12 +24,12 @@ FILE2=$2
 FILE3=$3
 NAME=$4
 
-$samtools/samtools merge -@ 15 ../../../final_mm10_alignments_5-4-18/merged/${NAME}.bam ${FILE1} ${FILE2} ${FILE3}
+$samtools_path/samtools merge -@ 15 ../../../final_mm10_alignments_5-4-18/merged/${NAME}.bam ${FILE1} ${FILE2} ${FILE3}
 
 cd ../../../final_mm10_alignments_5-4-18/merged
 
-$samtools/samtools sort -@ 15 -o sorted_${NAME}.bam ${NAME}.bam
-$samtools/samtools index sorted_${NAME}.bam
+$samtools_path/samtools sort -@ 15 -o sorted_${NAME}.bam ${NAME}.bam
+$samtools_path/samtools index sorted_${NAME}.bam
 ```
 
 ### Calling peaks
@@ -41,7 +41,7 @@ TMPDIR=$SCRATCH/tmp
 
 for i in `ls -v sorted*bam`
 do
-macs2 callpeak --nomodel \
+$macs2_path/macs2 callpeak --nomodel \
 --shift -100 \
 --extsize 200 \
 --keep-dup all \
