@@ -24,9 +24,9 @@ FILE2=$2
 FILE3=$3
 NAME=$4
 
-$samtools/samtools merge -@ 15 ../../../final_mm10_alignments_5-4-18/${NAME}.bam ${FILE1} ${FILE2} ${FILE3}
+$samtools/samtools merge -@ 15 ../../../final_mm10_alignments_5-4-18/merged/${NAME}.bam ${FILE1} ${FILE2} ${FILE3}
 
-cd ../../../final_mm10_alignments_5-4-18/
+cd ../../../final_mm10_alignments_5-4-18/merged
 
 $samtools/samtools sort -@ 15 -o sorted_${NAME}.bam ${NAME}.bam
 $samtools/samtools index sorted_${NAME}.bam
@@ -38,8 +38,6 @@ After merging all the replicates together for each cell population, the peaks of
 
 ```shell
 TMPDIR=$SCRATCH/tmp
-
-cd merged/
 
 for i in `ls -v sorted*bam`
 do
