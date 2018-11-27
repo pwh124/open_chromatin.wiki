@@ -49,8 +49,22 @@ $macs2_path/macs2 callpeak --nomodel \
 -t $i \
 -n shift_ext_${i%.bam} \
 --outdir ../../called_peaks/merged_peaks_shift-ext_7-3-18
-wc -l ../../called_peaks/peaks_shift-ext/shift_ext_${i%.bam}_peaks.xls
+wc -l ../../called_peaks/merged_peaks_shift-ext_7-3-18/shift_ext_${i%.bam}_peaks.xls
 done
 
 exit 0
 ```
+### Creating master peak set
+In order to compare samples, a master peak set needed to be created. In order to do this, the [bedtools merge command](https://bedtools.readthedocs.io/en/latest/content/tools/merge.html). This merged all peaks that overlapped into a single peak.
+
+```bash
+cat *narrowPeak atac_all_cells.narrowPeak
+sort -k1,1 -k2,2n atac_all_cells.narrowPeak > sorted_atac_all_cells.bed
+bedtools merge -i sorted_atac_all_cells.bed -c 4 -o collapse,count > merged_sorted_atac_all_cells.bed
+
+wc -l *atac*
+2128339 atac_all_cells.narrowPeak
+2128339 sorted_atac_all_cells.bed
+629961 merged_sorted_atac_all_cells.bed
+```
+ 
