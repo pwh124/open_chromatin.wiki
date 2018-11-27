@@ -68,3 +68,15 @@ wc -l *atac*
 629961 merged_sorted_atac_all_cells.bed
 ```
  
+However, this merged peak set needs to be filtered for blacklisted regions.
+
+### Creating blacklist
+```bash
+cat JDB_blacklist.mm10.bed mm10_atac-encode_blacklist.bed | sort -k1,1 -k2,2n > combined_mm10_blacklist.bed
+bedtools merge -i combined.bed -d 10 > mm10.blacklist.bed
+```
+
+### Filtering against blacklist
+```bash
+bedtools intersect -a merged_sorted_atac_all_cells.bed -b ../../blacklists/mm10.blacklist.bed -v > cleaned_merged_sorted_atac_all_cells.bed
+```
